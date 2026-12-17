@@ -1,0 +1,27 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #12343b;
+  display: flex;
+  justify-content: center;
+  padding: 60px 16px;
+  align-items: flex-start;
+}
+main {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 1.4rem;
+}
+input, button {
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+button {
+  background: #e0703a;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
