@@ -43,7 +43,6 @@ if (!empty($_GET["ville"])) {
     } else {
         $lieu = $resultats["results"][0];
         $cle = getenv('OWM_KEY') ?: ($_SERVER['OWM_KEY'] ?? '');
-        echo "<p>Longueur de la clé : " . strlen($cle) . "</p>";
 
         [$corps, $statut] = appeler(
             "https://api.openweathermap.org/data/2.5/weather?units=metric&lang=fr"
