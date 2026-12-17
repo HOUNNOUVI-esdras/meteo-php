@@ -42,16 +42,20 @@ if (!empty($_GET["ville"])) {
         echo "<p>Ville introuvable (code $statut).</p>";
     } else {
         $lieu = $resultats["results"][0];
+        $cle = getenv('OWM_KEY') ?: ($_SERVER['OWM_KEY'] ?? '');
+
         [$corps, $statut] = appeler(
-            "https://api.open-meteo.com/v1/forecast?current=temperature_2m"
-            . "&latitude=" . $lieu["latitude"]
-            . "&longitude=" . $lieu["longitude"]
+            "https://api.openweathermap.org/data/2.5/weather?units=metric&lang=fr"
+            . "&lat=" . $lieu["latitude"]
+            . "&lon=" . $lieu["longitude"]
+            . "&appid=" . urlencode($cle)
         );
         $meteo = json_decode($corps ?: '', true);
 
-        if (isset($meteo["current"]["temperature_2m"])) {
+        if (isset($meteo["main"]["temp"])) {
             echo "<p>" . htmlspecialchars($lieu["name"]) . " : "
-               . $meteo["current"]["temperature_2m"] . " °C</p>";
+               . round($meteo["main"]["temp"]) . " °C</p>";
+            echo "<p>" . htmlspecialchars($meteo["weather"][0]["description"] ?? "") . "</p>";
         } else {
             echo "<p>Météo indisponible (code HTTP $statut).</p>";
         }
